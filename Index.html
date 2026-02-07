@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+        body {
+            background-color: black;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        #intro-container {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .intro-text {
+            position: absolute;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-in-out;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        #text-1 {
+            font-size: 10vw;
+        }
+
+        #text-2 {
+            font-size: 4vw;
+        }
+
+        .fade-in-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-out-up {
+            opacity: 0;
+            transform: translateY(-50px) !important;
+        }
+
+        #clock {
+            font-size: min(12vw, 35vh);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            user-select: none;
+            opacity: 0; 
+            transition: opacity 2s ease-in;
+        }
+
+        .show-clock {
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-container">
+        <div id="text-1" class="intro-text">clock</div>
+        <div id="text-2" class="intro-text">presented by gravityapps</div>
+    </div>
+
+    <div id="clock"></div>
+
+    <script>
+        const text1 = document.getElementById('text-1');
+        const text2 = document.getElementById('text-2');
+        const clock = document.getElementById('clock');
+        const introContainer = document.getElementById('intro-container');
+
+        setTimeout(() => {
+            text1.classList.add('fade-in-up');
+        }, 100);
+
+        setTimeout(() => {
+            text1.classList.remove('fade-in-up');
+            text1.classList.add('fade-out-up');
+            
+            text2.classList.add('fade-in-up');
+        }, 2100);
+
+        setTimeout(() => {
+            text2.classList.remove('fade-in-up');
+            text2.classList.add('fade-out-up');
+            
+            clock.classList.add('show-clock');
+            
+            setTimeout(() => {
+                introContainer.style.display = 'none';
+            }, 1000);
+        }, 4600);
+
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+
+            document.getElementById('clock').textContent = hours + ':' + minutes + ':' + seconds;
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+</html>
